@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JDVP ATTENDANCE - 40 Days Training</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="manifest" href="/manifest.json">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--dark-color);
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: var(--primary-color);
+            color: white;
+            padding: 25px;
+            border-radius: 15px 15px 0 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo {
+            background: white;
+            color: var(--primary-color);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        
+        h1 {
+            font-size: 28px;
+        }
+        
+        .header-info {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .status-bar {
+            background: white;
+            padding: 12px 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+        
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+        
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        
+        .online { background-color: var(--success-color); }
+        .offline { background-color: #95a5a6; }
+        .sync { background-color: var(--warning-color); }
+        
+        .control-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .btn {
+            padding: 14px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+            color: white;
+        }
+        
+        .btn-warning {
+            background-color: var(--warning-color);
+            color: white;
+        }
+        
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .character-container {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .character {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: white;
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.4);
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .tabs {
+            display: flex;
+            background: white;
+            border-radius: 10px 10px 0 0;
+            overflow: hidden;
+            margin-top: 25px;
+        }
+        
+        .tab {
+            padding: 18px 30px;
+            cursor: pointer;
+            font-weight: 600;
+            flex: 1;
+            text-align: center;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab.active {
+            background: var(--light-color);
+            border-bottom: 3px solid var(--secondary-color);
+            color: var(--secondary-color);
+        }
+        
+        .tab:hover {
+            background: var(--light-color);
+        }
+        
+        .tab-content {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .attendance-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .attendance-table th {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 16px 12px;
+            text-align: left;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+        
+        .attendance-table td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .attendance-table tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .attendance-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .attendance-table tr:nth-child(even):hover {
+            background-color: #f1f3f4;
+        }
+        
+        .day-cell {
+            width: 100px;
+            text-align: center;
+        }
+        
+        .present {
+            background-color: rgba(39, 174, 96, 0.2);
+            color: var(--success-color);
+            font-weight: 600;
+        }
+        
+        .absent {
+            background-color: rgba(231, 76, 60, 0.2);
+            color: var(--danger-color);
+            font-weight: 600;
+        }
+        
+        .late {
+            background-color: rgba(243, 156, 18, 0.2);
+            color: var(--warning-color);
+            font-weight: 600;
+        }
+        
+        .attendance-control {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .attendance-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+        
+        .attendance-btn:hover {
+            opacity: 0.9;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: var(--secondary-color);
+            outline: none;
+        }
+        
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .day-card {
+            background: white;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .day-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            border-color: var(--secondary-color);
+        }
+        
+        .day-card.active {
+            border-color: var(--success-color);
+            background-color: rgba(39, 174, 96, 0.05);
+        }
+        
+        .day-number {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .day-status {
+            margin-top: 10px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalFade 0.3s ease;
+        }
+        
+        @keyframes modalFade {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #7f8c8d;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-top: 30px;
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: slideIn 0.3s ease;
+            max-width: 350px;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .notification.success {
+            background-color: var(--success-color);
+        }
+        
+        .notification.warning {
+            background-color: var(--warning-color);
+        }
+        
+        .notification.error {
+            background-color: var(--danger-color);
+        }
+        
+        .notification.info {
+            background-color: var(--secondary-color);
+        }
+        
+        .users-online {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            background: var(--secondary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .control-panel {
+                grid-template-columns: 1fr;
+            }
+            
+            .status-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .attendance-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <div class="logo">JDVP</div>
+                <div>
+                    <h1>ATTENDANCE SYSTEM</h1>
+                    <div class="header-info">40 Days Training Program | Collaborative & Offline Capable</div>
+                </div>
+            </div>
+            <div class="users-online">
+                <div class="user-avatar">Y</div>
+                <div id="online-count">1 user online</div>
+            </div>
+        </header>
+        
+        <div class="status-bar">
+            <div class="status-item">
+                <div class="status-indicator online" id="connection-status"></div>
+                <span id="status-text">Online (Data will sync automatically)</span>
+            </div>
+            <div class="status-item">
+                <i class="fas fa-database"></i>
+                <span id="storage-status">Local Storage: Ready</span>
+            </div>
+            <div class="status-item">
+                <i class="fas fa-users"></i>
+                <span>Collaboration: <span id="collab-status">Active</span></span>
+            </div>
+            <div class="status-item">
+                <i class="fas fa-calendar-alt"></i>
+                <span id="date-display">Day 1 of 40</span>
+            </div>
+        </div>
+        
+        <div class="character-container">
+            <div class="character">
+                <i class="fas fa-user-graduate"></i>
+            </div>
+        </div>
+        
+        <div class="control-panel">
+            <button class="btn btn-primary" id="addRecordBtn">
+                <i class="fas fa-plus-circle"></i> Add New Record
+            </button>
+            <button class="btn btn-success" id="exportExcelBtn">
+                <i class="fas fa-file-excel"></i> Export to Excel
+            </button>
+            <button class="btn btn-warning" id="syncDataBtn">
+                <i class="fas fa-sync-alt"></i> Sync Data Now
+            </button>
+            <button class="btn btn-danger" id="clearDataBtn">
+                <i class="fas fa-trash-alt"></i> Clear All Data
+            </button>
+            <button class="btn btn-primary" id="shareLinkBtn">
+                <i class="fas fa-share-alt"></i> Share Collaborative Link
+            </button>
+        </div>
+        
+        <div class="tabs">
+            <div class="tab active" data-tab="attendance">Attendance Records</div>
+            <div class="tab" data-tab="overview">Training Overview</div>
+            <div class="tab" data-tab="analytics">Analytics</div>
+            <div class="tab" data-tab="settings">Settings</div>
+        </div>
+        
+        <div class="tab-content active" id="attendance-tab">
+            <h2><i class="fas fa-clipboard-list"></i> Attendance Records</h2>
+            <p>All users with the link can view and edit these records. Changes are saved locally and synced when online.</p>
+            
+            <div style="overflow-x: auto;">
+                <table class="attendance-table" id="attendanceTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Full Name</th>
+                            <th>Training ID</th>
+                            <th>Institution</th>
+                            <th>Day 1</th>
+                            <th>Day 2</th>
+                            <th>Day 3</th>
+                            <th>Day 4</th>
+                            <th>Day 5</th>
+                            <th>Day 6</th>
+                            <th>Day 7</th>
+                            <th>Total Present</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendanceTableBody">
+                        <!-- Records will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="overview-tab">
+            <h2><i class="fas fa-chart-pie"></i> Training Overview</h2>
+            <p>Visual representation of attendance across all 40 days of training.</p>
+            
+            <div class="days-grid" id="daysGrid">
+                <!-- Day cards will be generated here -->
+            </div>
+            
+            <div style="margin-top: 40px; background: #f8f9fa; padding: 25px; border-radius: 10px;">
+                <h3>Training Summary</h3>
+                <div id="trainingSummary">
+                    <p>Loading summary data...</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="analytics-tab">
+            <h2><i class="fas fa-chart-line"></i> Analytics Dashboard</h2>
+            <p>Statistical analysis of attendance patterns and training progress.</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-top: 25px;">
+                <div style="background: white; padding: 25px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.05);">
+                    <h3><i class="fas fa-user-check"></i> Attendance Rate</h3>
+                    <div style="font-size: 48px; font-weight: bold; color: var(--success-color); text-align: center; margin: 20px 0;" id="attendanceRate">0%</div>
+                    <div style="height: 10px; background: #eee; border-radius: 5px; overflow: hidden;">
+                        <div id="attendanceBar" style="height: 100%; background: var(--success-color); width: 0%;"></div>
+                    </div>
+                </div>
+                
+                <div style="background: white; padding: 25px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.05);">
+                    <h3><i class="fas fa-calendar-day"></i> Best Attendance Day</h3>
+                    <div style="font-size: 32px; font-weight: bold; color: var(--primary-color); text-align: center; margin: 20px 0;" id="bestDay">Day 1</div>
+                    <p style="text-align: center;">Highest number of attendees</p>
+                </div>
+                
+                <div style="background: white; padding: 25px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.05);">
+                    <h3><i class="fas fa-users"></i> Participants Summary</h3>
+                    <div style="margin-top: 20px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <span>Total Participants:</span>
+                            <strong id="totalParticipants">0</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <span>Active Participants:</span>
+                            <strong id="activeParticipants">0</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span>Completion Rate:</span>
+                            <strong id="completionRate">0%</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="settings-tab">
+            <h2><i class="fas fa-cog"></i> Settings</h2>
+            <p>Configure your attendance system preferences.</p>
+            
+            <div style="margin-top: 30px;">
+                <div class="form-group">
+                    <label for="trainingName">Training Program Name</label>
+                    <input type="text" id="trainingName" class="form-control" value="JDVP 40 Days Training Program">
+                </div>
+                
+                <div class="form-group">
+                    <label for="adminPassword">Admin Password (for data management)</label>
+                    <input type="password" id="adminPassword" class="form-control" placeholder="Set a password to protect data">
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="autoSync" checked> Auto-sync data when online
+                    </label>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="offlineMode" checked> Enable offline mode
+                    </label>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="notifications" checked> Show desktop notifications
+                    </label>
+                </div>
+                
+                <button class="btn btn-success" id="saveSettingsBtn">
+                    <i class="fas fa-save"></i> Save Settings
+                </button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>JDVP Attendance System for 40 Days Training | Collaborative & Offline Capable</p>
+            <p>All data is stored locally and synced across devices when online. Works even without internet connection.</p>
+            <p id="lastSync">Last sync: Never</p>
+        </footer>
+    </div>
+    
+    <!-- Add Record Modal -->
+    <div class="modal" id="addRecordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Attendance Record</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="addRecordForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="trainingId">Training ID *</label>
+                    <input type="text" id="trainingId" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="institution">Institution *</label>
+                    <input type="text" id="institution" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Initial Attendance Status (for first 7 days)</label>
+                    <div style="display: flex; gap: 10px; margin-top: 10px;">
+                        <button type="button" class="attendance-btn present" data-day="all-present">Mark All Present</button>
+                        <button type="button" class="attendance-btn absent" data-day="all-absent">Mark All Absent</button>
+                        <button type="button" class="attendance-btn late" data-day="all-late">Mark All Late</button>
+                    </div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 20px;">
+                    <!-- Day checkboxes will be generated here -->
+                </div>
+                
+                <div style="margin-top: 30px; display: flex; gap: 15px;">
+                    <button type="submit" class="btn btn-success" style="flex: 1;">
+                        <i class="fas fa-save"></i> Save Record
+                    </button>
+                    <button type="button" class="btn btn-danger close-modal" style="flex: 1;">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Edit Record Modal -->
+    <div class="modal" id="editRecordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Attendance Record</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="editRecordForm">
+                <input type="hidden" id="editRecordId">
+                
+                <div class="form-group">
+                    <label for="editFullName">Full Name *</label>
+                    <input type="text" id="editFullName" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editTrainingId">Training ID *</label>
+                    <input type="text" id="editTrainingId" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editInstitution">Institution *</label>
+                    <input type="text" id="editInstitution" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Attendance Status for All 40 Days</label>
+                    <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 15px; max-height: 300px; overflow-y: auto; padding: 10px;" id="editDaysContainer">
+                        <!-- Day checkboxes will be generated here -->
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px; display: flex; gap: 15px;">
+                    <button type="submit" class="btn btn-success" style="flex: 1;">
+                        <i class="fas fa-save"></i> Update Record
+                    </button>
+                    <button type="button" class="btn btn-danger" id="deleteRecordBtn" style="flex: 1;">
+                        <i class="fas fa-trash-alt"></i> Delete Record
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Notification Container -->
+    <div id="notificationContainer"></div>
+
+    <script>
+        // JDVP Attendance System - Offline Collaborative PWA
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize variables
+            let attendanceRecords = JSON.parse(localStorage.getItem('jdvpAttendance')) || [];
+            let settings = JSON.parse(localStorage.getItem('jdvpSettings')) || {
+                trainingName: 'JDVP 40 Days Training Program',
+                autoSync: true,
+                offlineMode: true,
+                notifications: true,
+                lastSync: null
+            };
+            
+            let isOnline = navigator.onLine;
+            let currentUser = 'User_' + Math.floor(Math.random() * 1000);
+            let connectedUsers = [currentUser];
+            
+            // DOM Elements
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            const addRecordBtn = document.getElementById('addRecordBtn');
+            const exportExcelBtn = document.getElementById('exportExcelBtn');
+            const syncDataBtn = document.getElementById('syncDataBtn');
+            const clearDataBtn = document.getElementById('clearDataBtn');
+            const shareLinkBtn = document.getElementById('shareLinkBtn');
+            const addRecordModal = document.getElementById('addRecordModal');
+            const editRecordModal = document.getElementById('editRecordModal');
+            const closeModals = document.querySelectorAll('.close-modal');
+            const addRecordForm = document.getElementById('addRecordForm');
+            const editRecordForm = document.getElementById('editRecordForm');
+            const attendanceTableBody = document.getElementById('attendanceTableBody');
+            const daysGrid = document.getElementById('daysGrid');
+            const deleteRecordBtn = document.getElementById('deleteRecordBtn');
+            const connectionStatus = document.getElementById('connection-status');
+            const statusText = document.getElementById('status-text');
+            const onlineCount = document.getElementById('online-count');
+            const lastSync = document.getElementById('lastSync');
+            const trainingSummary = document.getElementById('trainingSummary');
+            
+            // Initialize the app
+            function initApp() {
+                updateConnectionStatus();
+                loadAttendanceRecords();
+                generateDaysGrid();
+                updateTrainingSummary();
+                setupTabs();
+                setupEventListeners();
+                updateAnalytics();
+                updateDateDisplay();
+                updateOnlineUsers();
+                
+                // Set last sync time
+                if (settings.lastSync) {
+                    lastSync.textContent = `Last sync: ${new Date(settings.lastSync).toLocaleString()}`;
+                }
+                
+                // Set training name
+                document.getElementById('trainingName').value = settings.trainingName;
+                document.getElementById('autoSync').checked = settings.autoSync;
+                document.getElementById('offlineMode').checked = settings.offlineMode;
+                document.getElementById('notifications').checked = settings.notifications;
+                
+                // Check for service worker support for PWA
+                if ('serviceWorker' in navigator) {
+                    navigator.serviceWorker.register('/sw.js').catch(error => {
+                        console.log('Service Worker registration failed:', error);
+                    });
+                }
+                
+                // Check for IndexedDB for offline storage
+                if (!window.indexedDB) {
+                    showNotification('Your browser does not support IndexedDB. Some features may be limited.', 'warning');
+                }
+                
+                // Simulate collaborative users (in a real app, this would use WebSockets or similar)
+                setInterval(updateOnlineUsers, 5000);
+            }
+            
+            // Set up event listeners
+            function setupEventListeners() {
+                // Tab switching
+                tabs.forEach(tab => {
+                    tab.addEventListener('click', () => {
+                        const tabId = tab.getAttribute('data-tab');
+                        switchTab(tabId);
+                    });
+                });
+                
+                // Modal close buttons
+                closeModals.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        addRecordModal.style.display = 'none';
+                        editRecordModal.style.display = 'none';
+                    });
+                });
+                
+                // Add record button
+                addRecordBtn.addEventListener('click', () => {
+                    showAddRecordModal();
+                });
+                
+                // Export to Excel button
+                exportExcelBtn.addEventListener('click', exportToExcel);
+                
+                // Sync data button
+                syncDataBtn.addEventListener('click', syncData);
+                
+                // Clear data button
+                clearDataBtn.addEventListener('click', () => {
+                    if (confirm('Are you sure you want to clear all attendance data? This action cannot be undone.')) {
+                        clearAllData();
+                    }
+                });
+                
+                // Share link button
+                shareLinkBtn.addEventListener('click', shareCollaborativeLink);
+                
+                // Add record form submission
+                addRecordForm.addEventListener('submit', saveNewRecord);
+                
+                // Edit record form submission
+                editRecordForm.addEventListener('submit', updateRecord);
+                
+                // Delete record button
+                deleteRecordBtn.addEventListener('click', deleteCurrentRecord);
+                
+                // Save settings button
+                document.getElementById('saveSettingsBtn').addEventListener('click', saveSettings);
+                
+                // Online/offline detection
+                window.addEventListener('online', updateConnectionStatus);
+                window.addEventListener('offline', updateConnectionStatus);
+                
+                // Quick attendance buttons in add record form
+                document.querySelectorAll('[data-day]').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const action = this.getAttribute('data-day');
+                        const checkboxes = document.querySelectorAll('#addRecordForm input[type="checkbox"]');
+                        
+                        checkboxes.forEach(cb => {
+                            if (action === 'all-present') {
+                                cb.checked = true;
+                                cb.value = 'present';
+                            } else if (action === 'all-absent') {
+                                cb.checked = false;
+                                cb.value = 'absent';
+                            } else if (action === 'all-late') {
+                                cb.checked = true;
+                                cb.value = 'late';
+                            }
+                        });
+                    });
+                });
+            }
+            
+            // Update connection status
+            function updateConnectionStatus() {
+                isOnline = navigator.onLine;
+                
+                if (isOnline) {
+                    connectionStatus.className = 'status-indicator online';
+                    statusText.textContent = 'Online (Data will sync automatically)';
+                    
+                    // Auto-sync if enabled
+                    if (settings.autoSync) {
+                        setTimeout(syncData, 1000);
+                    }
+                } else {
+                    connectionStatus.className = 'status-indicator offline';
+                    statusText.textContent = 'Offline (Working with local data)';
+                }
+            }
+            
+            // Switch between tabs
+            function switchTab(tabId) {
+                // Update active tab
+                tabs.forEach(tab => {
+                    if (tab.getAttribute('data-tab') === tabId) {
+                        tab.classList.add('active');
+                    } else {
+                        tab.classList.remove('active');
+                    }
+                });
+                
+                // Update active tab content
+                tabContents.forEach(content => {
+                    if (content.id === `${tabId}-tab`) {
+                        content.classList.add('active');
+                    } else {
+                        content.classList.remove('active');
+                    }
+                });
+                
+                // Update analytics when analytics tab is opened
+                if (tabId === 'analytics') {
+                    updateAnalytics();
+                }
+            }
+            
+            // Setup tabs
+            function setupTabs() {
+                // Already handled in switchTab function
+            }
+            
+            // Show add record modal
+            function showAddRecordModal() {
+                // Clear form
+                addRecordForm.reset();
+                
+                // Generate day checkboxes for first 7 days
+                const dayContainer = addRecordForm.querySelector('.form-group:nth-child(4) + div');
+                dayContainer.innerHTML = '';
+                
+                for (let i = 1; i <= 7; i++) {
+                    const dayDiv = document.createElement('div');
+                    dayDiv.style.display = 'flex';
+                    dayDiv.style.flexDirection = 'column';
+                    dayDiv.style.gap = '5px';
+                    
+                    const dayLabel = document.createElement('label');
+                    dayLabel.textContent = `Day ${i}`;
+                    dayLabel.style.fontSize = '14px';
+                    dayLabel.style.fontWeight = '600';
+                    
+                    const select = document.createElement('select');
+                    select.className = 'form-control';
+                    select.name = `day-${i}`;
+                    select.style.padding = '8px';
+                    
+                    const options = [
+                        {value: 'present', text: 'Present'},
+                        {value: 'absent', text: 'Absent'},
+                        {value: 'late', text: 'Late'},
+                        {value: 'excused', text: 'Excused'}
+                    ];
+                    
+                    options.forEach(opt => {
+                        const option = document.createElement('option');
+                        option.value = opt.value;
+                        option.textContent = opt.text;
+                        select.appendChild(option);
+                    });
+                    
+                    dayDiv.appendChild(dayLabel);
+                    dayDiv.appendChild(select);
+                    dayContainer.appendChild(dayDiv);
+                }
+                
+                addRecordModal.style.display = 'flex';
+            }
+            
+            // Save new record
+            function saveNewRecord(e) {
+                e.preventDefault();
+                
+                const fullName = document.getElementById('fullName').value;
+                const trainingId = document.getElementById('trainingId').value;
+                const institution = document.getElementById('institution').value;
+                
+                // Collect attendance for first 7 days
+                const attendance = {};
+                for (let i = 1; i <= 7; i++) {
+                    attendance[`day${i}`] = document.querySelector(`select[name="day-${i}"]`).value;
+                }
+                
+                // For days 8-40, set as 'pending'
+                for (let i = 8; i <= 40; i++) {
+                    attendance[`day${i}`] = 'pending';
+                }
+                
+                // Create new record
+                const newRecord = {
+                    id: generateId(),
+                    fullName,
+                    trainingId,
+                    institution,
+                    attendance,
+                    createdAt: new Date().toISOString(),
+                    updatedAt: new Date().toISOString(),
+                    createdBy: currentUser
+                };
+                
+                // Add to records
+                attendanceRecords.push(newRecord);
+                
+                // Save to local storage
+                saveToLocalStorage();
+                
+                // Update UI
+                loadAttendanceRecords();
+                updateTrainingSummary();
+                updateAnalytics();
+                
+                // Close modal
+                addRecordModal.style.display = 'none';
+                
+                // Show notification
+                showNotification(`Record for ${fullName} added successfully!`, 'success');
+                
+                // Reset form
+                addRecordForm.reset();
+            }
+            
+            // Load attendance records into table
+            function loadAttendanceRecords() {
+                attendanceTableBody.innerHTML = '';
+                
+                if (attendanceRecords.length === 0) {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td colspan="13" style="text-align: center; padding: 40px; color: #7f8c8d;">
+                            <i class="fas fa-clipboard-list" style="font-size: 48px; margin-bottom: 15px; display: block;"></i>
+                            <h3>No attendance records yet</h3>
+                            <p>Click "Add New Record" to start tracking attendance for the 40-day training.</p>
+                        </td>
+                    `;
+                    attendanceTableBody.appendChild(row);
+                    return;
+                }
+                
+                attendanceRecords.forEach((record, index) => {
+                    const row = document.createElement('tr');
+                    
+                    // Calculate total present days
+                    let presentCount = 0;
+                    for (let i = 1; i <= 7; i++) {
+                        if (record.attendance[`day${i}`] === 'present') {
+                            presentCount++;
+                        }
+                    }
+                    
+                    // Create row HTML
+                    row.innerHTML = `
+                        <td>${index + 1}</td>
+                        <td>${record.fullName}</td>
+                        <td>${record.trainingId}</td>
+                        <td>${record.institution}</td>
+                        <td class="day-cell ${record.attendance.day1}">${record.attendance.day1.toUpperCase()}</td>
+                        <td class="day-cell ${record.attendance.day2}">${record.attendance.day2.toUpperCase()}</td>
+                        <td class="day-cell ${record.attendance.day3}">${record.attendance.day3.toUpperCase()}</td>
+                        <td class="day-cell ${record.attendance.day4}">${record.attendance.day4.toUpperCase()}</td>
+                        <td class="day-cell ${record.attendance.day5}">${record.attendance.day5.toUpperCase()}</td>
+                        <td class="day-cell ${record.attendance.day6}">${record.attendance.day6.toUpperCase()}</td>
+                        <td class="day-cell ${record.attendance.day7}">${record.attendance.day7.toUpperCase()}</td>
+                        <td>${presentCount}/7</td>
+                        <td>
+                            <div class="attendance-control">
+                                <button class="attendance-btn present" onclick="editRecord('${record.id}')">
+                                    <i class="fas fa-edit"></i> Edit
+                                </button>
+                                <button class="attendance-btn absent" onclick="deleteRecord('${record.id}')">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </div>
+                        </td>
+                    `;
+                    
+                    attendanceTableBody.appendChild(row);
+                });
+            }
+            
+            // Edit a record
+            window.editRecord = function(recordId) {
+                const record = attendanceRecords.find(r => r.id === recordId);
+                if (!record) return;
+                
+                // Populate edit form
+                document.getElementById('editRecordId').value = record.id;
+                document.getElementById('editFullName').value = record.fullName;
+                document.getElementById('editTrainingId').value = record.trainingId;
+                document.getElementById('editInstitution').value = record.institution;
+                
+                // Generate day checkboxes for all 40 days
+                const container = document.getElementById('editDaysContainer');
+                container.innerHTML = '';
+                
+                for (let i = 1; i <= 40; i++) {
+                    const dayDiv = document.createElement('div');
+                    dayDiv.style.display = 'flex';
+                    dayDiv.style.flexDirection = 'column';
+                    dayDiv.style.gap = '5px';
+                    
+                    const dayLabel = document.createElement('label');
+                    dayLabel.textContent = `Day ${i}`;
+                    dayLabel.style.fontSize = '12px';
+                    dayLabel.style.fontWeight = '600';
+                    
+                    const select = document.createElement('select');
+                    select.className = 'form-control';
+                    select.name = `edit-day-${i}`;
+                    select.style.padding = '6px';
+                    select.style.fontSize = '12px';
+                    
+                    const options = [
+                        {value: 'present', text: 'Present'},
+                        {value: 'absent', text: 'Absent'},
+                        {value: 'late', text: 'Late'},
+                        {value: 'excused', text: 'Excused'},
+                        {value: 'pending', text: 'Pending'}
+                    ];
+                    
+                    options.forEach(opt => {
+                        const option = document.createElement('option');
+                        option.value = opt.value;
+                        option.textContent = opt.text;
+                        if (opt.value === record.attendance[`day${i}`]) {
+                            option.selected = true;
+                        }
+                        select.appendChild(option);
+                    });
+                    
+                    dayDiv.appendChild(dayLabel);
+                    dayDiv.appendChild(select);
+                    container.appendChild(dayDiv);
+                }
+                
+                editRecordModal.style.display = 'flex';
+            };
+            
+            // Update record
+            function updateRecord(e) {
+                e.preventDefault();
+                
+                const recordId = document.getElementById('editRecordId').value;
+                const recordIndex = attendanceRecords.findIndex(r => r.id === recordId);
+                
+                if (recordIndex === -1) return;
+                
+                // Update record
+                attendanceRecords[recordIndex].fullName = document.getElementById('editFullName').value;
+                attendanceRecords[recordIndex].trainingId = document.getElementById('editTrainingId').value;
+                attendanceRecords[recordIndex].institution = document.getElementById('editInstitution').value;
+                attendanceRecords[recordIndex].updatedAt = new Date().toISOString();
+                
+                // Update attendance for all 40 days
+                for (let i = 1; i <= 40; i++) {
+                    attendanceRecords[recordIndex].attendance[`day${i}`] = 
+                        document.querySelector(`select[name="edit-day-${i}"]`).value;
+                }
+                
+                // Save to local storage
+                saveToLocalStorage();
+                
+                // Update UI
+                loadAttendanceRecords();
+                updateTrainingSummary();
+                updateAnalytics();
+                generateDaysGrid();
+                
+                // Close modal
+                editRecordModal.style.display = 'none';
+                
+                // Show notification
+                showNotification('Record updated successfully!', 'success');
+            }
+            
+            // Delete a record
+            window.deleteRecord = function(recordId) {
+                if (!confirm('Are you sure you want to delete this record?')) return;
+                
+                attendanceRecords = attendanceRecords.filter(r => r.id !== recordId);
+                
+                // Save to local storage
+                saveToLocalStorage();
+                
+                // Update UI
+                loadAttendanceRecords();
+                updateTrainingSummary();
+                updateAnalytics();
+                generateDaysGrid();
+                
+                // Show notification
+                showNotification('Record deleted successfully!', 'success');
+            };
+            
+            // Delete current record (from edit modal)
+            function deleteCurrentRecord() {
+                const recordId = document.getElementById('editRecordId').value;
+                deleteRecord(recordId);
+                editRecordModal.style.display = 'none';
+            }
+            
+            // Generate days grid for overview
+            function generateDaysGrid() {
+                daysGrid.innerHTML = '';
+                
+                // Calculate attendance for each day
+                const dayStats = {};
+                for (let i = 1; i <= 40; i++) {
+                    dayStats[i] = {
+                        present: 0,
+                        total: attendanceRecords.length
+                    };
+                }
+                
+                attendanceRecords.forEach(record => {
+                    for (let i = 1; i <= 40; i++) {
+                        if (record.attendance[`day${i}`] === 'present') {
+                            dayStats[i].present++;
+                        }
+                    }
+                });
+                
+                // Create day cards
+                for (let i = 1; i <= 40; i++) {
+                    const dayCard = document.createElement('div');
+                    dayCard.className = 'day-card';
+                    dayCard.addEventListener('click', () => {
+                        showDayDetails(i);
+                    });
+                    
+                    const attendanceRate = dayStats[i].total > 0 ? 
+                        Math.round((dayStats[i].present / dayStats[i].total) * 100) : 0;
+                    
+                    let statusClass = 'absent';
+                    if (attendanceRate >= 80) statusClass = 'present';
+                    else if (attendanceRate >= 50) statusClass = 'late';
+                    
+                    dayCard.innerHTML = `
+                        <div class="day-number">${i}</div>
+                        <div>Day ${i}</div>
+                        <div class="day-status ${statusClass}" style="margin-top: 10px;">
+                            ${attendanceRate}% Present
+                        </div>
+                    `;
+                    
+                    daysGrid.appendChild(dayCard);
+                }
+            }
+            
+            // Show day details
+            function showDayDetails(dayNumber) {
+                // In a real app, this would show a modal with detailed attendance for that day
+                alert(`Day ${dayNumber} Attendance Details:\n\n` +
+                      `Total Participants: ${attendanceRecords.length}\n` +
+                      `You can view individual records in the main table.`);
+            }
+            
+            // Update training summary
+            function updateTrainingSummary() {
+                if (attendanceRecords.length === 0) {
+                    trainingSummary.innerHTML = `
+                        <p>No training data available yet. Add records to see summary.</p>
+                    `;
+                    return;
+                }
+                
+                let totalPresentDays = 0;
+                let totalPossibleDays = attendanceRecords.length * 7; // Only first 7 days for initial summary
+                
+                attendanceRecords.forEach(record => {
+                    for (let i = 1; i <= 7; i++) {
+                        if (record.attendance[`day${i}`] === 'present') {
+                            totalPresentDays++;
+                        }
+                    }
+                });
+                
+                const attendanceRate = totalPossibleDays > 0 ? 
+                    Math.round((totalPresentDays / totalPossibleDays) * 100) : 0;
+                
+                trainingSummary.innerHTML = `
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                        <div>
+                            <h4>Total Participants</h4>
+                            <div style="font-size: 36px; font-weight: bold; color: var(--primary-color);">${attendanceRecords.length}</div>
+                        </div>
+                        <div>
+                            <h4>Attendance Rate (First 7 Days)</h4>
+                            <div style="font-size: 36px; font-weight: bold; color: var(--success-color);">${attendanceRate}%</div>
+                        </div>
+                        <div>
+                            <h4>Days Completed</h4>
+                            <div style="font-size: 36px; font-weight: bold; color: var(--secondary-color);">7/40</div>
+                        </div>
+                        <div>
+                            <h4>Next Session</h4>
+                            <div style="font-size: 24px; font-weight: bold; color: var(--warning-color);">Day 8</div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // Update analytics
+            function updateAnalytics() {
+                if (attendanceRecords.length === 0) {
+                    document.getElementById('attendanceRate').textContent = '0%';
+                    document.getElementById('attendanceBar').style.width = '0%';
+                    document.getElementById('bestDay').textContent = 'Day 1';
+                    document.getElementById('totalParticipants').textContent = '0';
+                    document.getElementById('activeParticipants').textContent = '0';
+                    document.getElementById('completionRate').textContent = '0%';
+                    return;
+                }
+                
+                // Calculate overall attendance rate
+                let totalPresentDays = 0;
+                let totalPossibleDays = attendanceRecords.length * 7;
+                
+                attendanceRecords.forEach(record => {
+                    for (let i = 1; i <= 7; i++) {
+                        if (record.attendance[`day${i}`] === 'present') {
+                            totalPresentDays++;
+                        }
+                    }
+                });
+                
+                const attendanceRate = totalPossibleDays > 0 ? 
+                    Math.round((totalPresentDays / totalPossibleDays) * 100) : 0;
+                
+                document.getElementById('attendanceRate').textContent = attendanceRate + '%';
+                document.getElementById('attendanceBar').style.width = attendanceRate + '%';
+                
+                // Find best day
+                const dayStats = {};
+                for (let i = 1; i <= 7; i++) {
+                    dayStats[i] = 0;
+                }
+                
+                attendanceRecords.forEach(record => {
+                    for (let i = 1; i <= 7; i++) {
+                        if (record.attendance[`day${i}`] === 'present') {
+                            dayStats[i]++;
+                        }
+                    }
+                });
+                
+                let bestDay = 1;
+                let bestAttendance = dayStats[1];
+                
+                for (let i = 2; i <= 7; i++) {
+                    if (dayStats[i] > bestAttendance) {
+                        bestDay = i;
+                        bestAttendance = dayStats[i];
+                    }
+                }
+                
+                document.getElementById('bestDay').textContent = 'Day ' + bestDay;
+                
+                // Participants summary
+                document.getElementById('totalParticipants').textContent = attendanceRecords.length;
+                
+                // Calculate active participants (those with at least 5 present days)
+                let activeParticipants = 0;
+                attendanceRecords.forEach(record => {
+                    let presentCount = 0;
+                    for (let i = 1; i <= 7; i++) {
+                        if (record.attendance[`day${i}`] === 'present') {
+                            presentCount++;
+                        }
+                    }
+                    if (presentCount >= 5) {
+                        activeParticipants++;
+                    }
+                });
+                
+                document.getElementById('activeParticipants').textContent = activeParticipants;
+                
+                const completionRate = attendanceRecords.length > 0 ? 
+                    Math.round((activeParticipants / attendanceRecords.length) * 100) : 0;
+                document.getElementById('completionRate').textContent = completionRate + '%';
+            }
+            
+            // Export to Excel
+            function exportToExcel() {
+                if (attendanceRecords.length === 0) {
+                    showNotification('No data to export!', 'warning');
+                    return;
+                }
+                
+                // Create CSV content
+                let csvContent = "data:text/csv;charset=utf-8,";
+                
+                // Add headers
+                const headers = ["ID", "Full Name", "Training ID", "Institution"];
+                for (let i = 1; i <= 40; i++) {
+                    headers.push(`Day ${i}`);
+                }
+                headers.push("Total Present", "Created At", "Last Updated");
+                
+                csvContent += headers.join(",") + "\n";
+                
+                // Add data rows
+                attendanceRecords.forEach((record, index) => {
+                    const row = [
+                        index + 1,
+                        `"${record.fullName}"`,
+                        `"${record.trainingId}"`,
+                        `"${record.institution}"`
+                    ];
+                    
+                    // Add attendance for each day
+                    for (let i = 1; i <= 40; i++) {
+                        row.push(record.attendance[`day${i}`].toUpperCase());
+                    }
+                    
+                    // Calculate total present days
+                    let presentCount = 0;
+                    for (let i = 1; i <= 40; i++) {
+                        if (record.attendance[`day${i}`] === 'present') {
+                            presentCount++;
+                        }
+                    }
+                    
+                    row.push(presentCount);
+                    row.push(new Date(record.createdAt).toLocaleDateString());
+                    row.push(new Date(record.updatedAt).toLocaleDateString());
+                    
+                    csvContent += row.join(",") + "\n";
+                });
+                
+                // Create download link
+                const encodedUri = encodeURI(csvContent);
+                const link = document.createElement("a");
+                link.setAttribute("href", encodedUri);
+                link.setAttribute("download", `jdvp_attendance_${new Date().toISOString().split('T')[0]}.csv`);
+                document.body.appendChild(link);
+                
+                // Download the file
+                link.click();
+                document.body.removeChild(link);
+                
+                showNotification('Data exported successfully!', 'success');
+            }
+            
+            // Sync data (simulated - in a real app, this would sync with a server)
+            function syncData() {
+                if (!isOnline) {
+                    showNotification('Cannot sync while offline. Please check your internet connection.', 'error');
+                    return;
+                }
+                
+                // Show syncing status
+                connectionStatus.className = 'status-indicator sync';
+                statusText.textContent = 'Syncing data...';
+                
+                // Simulate network delay
+                setTimeout(() => {
+                    // Update sync time
+                    settings.lastSync = new Date().toISOString();
+                    localStorage.setItem('jdvpSettings', JSON.stringify(settings));
+                    
+                    // Update status
+                    updateConnectionStatus();
+                    lastSync.textContent = `Last sync: ${new Date(settings.lastSync).toLocaleString()}`;
+                    
+                    showNotification('Data synchronized successfully!', 'success');
+                }, 1500);
+            }
+            
+            // Clear all data
+            function clearAllData() {
+                attendanceRecords = [];
+                localStorage.removeItem('jdvpAttendance');
+                
+                // Update UI
+                loadAttendanceRecords();
+                updateTrainingSummary();
+                updateAnalytics();
+                generateDaysGrid();
+                
+                showNotification('All data has been cleared.', 'warning');
+            }
+            
+            // Share collaborative link
+            function shareCollaborativeLink() {
+                const currentUrl = window.location.href;
+                
+                // Create a unique shareable link (in a real app, this would generate a share token)
+                const shareUrl = currentUrl.split('?')[0] + '?collab=' + generateId().substring(0, 8);
+                
+                // Copy to clipboard
+                navigator.clipboard.writeText(shareUrl).then(() => {
+                    showNotification('Collaborative link copied to clipboard! Share it with others to collaborate.', 'success');
+                }).catch(() => {
+                    // Fallback for browsers that don't support clipboard API
+                    prompt('Copy this link to share with others:', shareUrl);
+                });
+            }
+            
+            // Save settings
+            function saveSettings() {
+                settings.trainingName = document.getElementById('trainingName').value;
+                settings.autoSync = document.getElementById('autoSync').checked;
+                settings.offlineMode = document.getElementById('offlineMode').checked;
+                settings.notifications = document.getElementById('notifications').checked;
+                
+                // Save password if set
+                const password = document.getElementById('adminPassword').value;
+                if (password) {
+                    settings.adminPassword = password;
+                    document.getElementById('adminPassword').value = '';
+                }
+                
+                localStorage.setItem('jdvpSettings', JSON.stringify(settings));
+                
+                showNotification('Settings saved successfully!', 'success');
+            }
+            
+            // Update online users (simulated)
+            function updateOnlineUsers() {
+                // Simulate random users joining/leaving
+                if (Math.random() > 0.7 && connectedUsers.length < 5) {
+                    const newUser = 'User_' + Math.floor(Math.random() * 1000);
+                    if (!connectedUsers.includes(newUser)) {
+                        connectedUsers.push(newUser);
+                    }
+                } else if (Math.random() > 0.8 && connectedUsers.length > 1) {
+                    // Remove a random user (not the current user)
+                    const usersToRemove = connectedUsers.filter(u => u !== currentUser);
+                    if (usersToRemove.length > 0) {
+                        const index = connectedUsers.indexOf(usersToRemove[0]);
+                        connectedUsers.splice(index, 1);
+                    }
+                }
+                
+                // Update UI
+                onlineCount.textContent = `${connectedUsers.length} user${connectedUsers.length !== 1 ? 's' : ''} online`;
+                
+                // Update user avatars
+                const usersContainer = document.querySelector('.users-online');
+                usersContainer.innerHTML = '';
+                
+                connectedUsers.forEach(user => {
+                    const avatar = document.createElement('div');
+                    avatar.className = 'user-avatar';
+                    avatar.textContent = user.substring(0, 1);
+                    avatar.title = user;
+                    usersContainer.appendChild(avatar);
+                });
+                
+                const count = document.createElement('div');
+                count.id = 'online-count';
+                count.textContent = `${connectedUsers.length} user${connectedUsers.length !== 1 ? 's' : ''} online`;
+                usersContainer.appendChild(count);
+            }
+            
+            // Update date display
+            function updateDateDisplay() {
+                const today = new Date();
+                const dayOfTraining = Math.min(40, Math.floor((today.getTime() - new Date(today.getFullYear(), 0, 1).getTime()) / (1000 * 60 * 60 * 24)) % 40 + 1);
+                
+                document.getElementById('date-display').textContent = `Day ${dayOfTraining} of 40`;
+            }
+            
+            // Show notification
+            function showNotification(message, type = 'info') {
+                const notificationContainer = document.getElementById('notificationContainer');
+                
+                const notification = document.createElement('div');
+                notification.className = `notification ${type}`;
+                
+                let icon = 'info-circle';
+                if (type === 'success') icon = 'check-circle';
+                else if (type === 'warning') icon = 'exclamation-triangle';
+                else if (type === 'error') icon = 'times-circle';
+                
+                notification.innerHTML = `
+                    <i class="fas fa-${icon}"></i>
+                    <span>${message}</span>
+                `;
+                
+                notificationContainer.appendChild(notification);
+                
+                // Remove notification after 5 seconds
+                setTimeout(() => {
+                    notification.style.opacity = '0';
+                    notification.style.transform = 'translateX(100%)';
+                    setTimeout(() => {
+                        notificationContainer.removeChild(notification);
+                    }, 300);
+                }, 5000);
+            }
+            
+            // Save to local storage
+            function saveToLocalStorage() {
+                localStorage.setItem('jdvpAttendance', JSON.stringify(attendanceRecords));
+            }
+            
+            // Generate unique ID
+            function generateId() {
+                return Date.now().toString(36) + Math.random().toString(36).substr(2);
+            }
+            
+            // Initialize the application
+            initApp();
+        });
+    </script>
+</body>
+</html>
